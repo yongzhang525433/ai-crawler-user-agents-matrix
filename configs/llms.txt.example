@@ -1,0 +1,23 @@
+# Example Company
+
+> One-sentence description of what you do. Assistants quote this line
+> almost verbatim, so write it the way you want to be described.
+
+llms.txt is a proposed convention: a curated map of your best pages, in
+Markdown, so a model reading your site under a token budget spends it on
+documentation instead of your cookie banner. It is not a blocking mechanism —
+robots.txt still does that.
+
+Generate one from a live site: https://searchvitals.com/tools/llms-txt-generator
+
+## Docs
+- [Quickstart](https://example.com/docs/quickstart): Zero to first request in five minutes.
+- [API reference](https://example.com/docs/api): Every endpoint, with curl examples.
+- [Pricing](https://example.com/pricing): Plans, limits, and what counts as a seat.
+
+## Guides
+- [Migrating from X](https://example.com/guides/migrate): Step-by-step, with a rollback path.
+
+## Optional
+- [Changelog](https://example.com/changelog): Release history.
+- [Blog](https://example.com/blog): Long-form posts.

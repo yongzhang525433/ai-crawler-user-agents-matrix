@@ -1,0 +1,139 @@
+# ============================================================
+# RECIPE 1 — "Be cited, don't be trained" (recommended default)
+#
+# Allows the answer engines that send you traffic and cite you.
+# Blocks the crawlers that only feed model weights.
+#
+# Source: https://github.com/yongzhang525433/ai-crawler-user-agents-matrix
+# Verify it works: https://searchvitals.com/tools/ai-crawler-checker
+#
+# !! READ THIS BEFORE YOU PASTE !!
+# A bot obeys exactly ONE group: the most specific one matching its
+# token. If GPTBot has its own group, it will NEVER read your
+# "User-agent: *" group. So a per-bot group must repeat every rule
+# you care about (including your Sitemap-adjacent Disallows).
+# ============================================================
+
+# ---------- BLOCK: model training ----------
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Google-CloudVertexBot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: cohere-training-data-crawler
+Disallow: /
+
+User-agent: AI2Bot
+Disallow: /
+
+User-agent: AI2Bot-Dolma
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: ImagesiftBot
+Disallow: /
+
+User-agent: Omgilibot
+Disallow: /
+
+User-agent: Omgili
+Disallow: /
+
+User-agent: Webzio-Extended
+Disallow: /
+
+User-agent: PanguBot
+Disallow: /
+
+# ---------- ALLOW: AI search + answer engines ----------
+# These index you so you can be cited. Keep them.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /cart/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /cart/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /cart/
+
+User-agent: Applebot
+Allow: /
+Disallow: /admin/
+Disallow: /cart/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /admin/
+Disallow: /cart/
+
+User-agent: YouBot
+Allow: /
+Disallow: /admin/
+Disallow: /cart/
+
+User-agent: Timpibot
+Allow: /
+Disallow: /admin/
+Disallow: /cart/
+
+# ---------- ALLOW: user-triggered fetchers ----------
+# A human pasted your URL into an assistant. Blocking these
+# produces "I couldn't access that page" in front of a customer.
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: meta-externalfetcher
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+# ---------- Everyone else ----------
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /cart/
+
+Sitemap: https://example.com/sitemap.xml

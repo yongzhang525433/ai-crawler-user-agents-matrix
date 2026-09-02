@@ -1,0 +1,28 @@
+# ============================================================
+# RECIPE 3 — Maximum AI visibility (GEO mode)
+#
+# For SaaS, docs sites, and anyone whose growth loop is "get
+# recommended by an assistant". Everything is allowed; the only
+# rules are hygiene: keep bots out of infinite spaces and
+# rate-limit the crawler that ignores you anyway.
+#
+# Source: https://github.com/yongzhang525433/ai-crawler-user-agents-matrix
+# ============================================================
+
+User-agent: *
+Allow: /
+Disallow: /*?sort=
+Disallow: /*?filter=
+Disallow: /search
+Disallow: /admin/
+
+# Bytespider ignores Crawl-delay as often as it honours it.
+# Enforce at the edge instead — see configs/nginx-ai-crawlers.conf.
+User-agent: Bytespider
+Crawl-delay: 10
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml
+
+# Pair this with an llms.txt so assistants read your best pages first:
+# https://searchvitals.com/tools/llms-txt-generator
