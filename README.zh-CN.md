@@ -181,4 +181,6 @@ $ ./scripts/verify-crawler-ip.sh --generate-nginx > /etc/nginx/conf.d/openai-ips
 
 ## 📄 许可
 
-MIT，见 [LICENSE](LICENSE)。可商用，无需署名。觉得有用就点个 ⭐。
+MIT License，由 **[SearchVitals](https://searchvitals.com)** 维护 — 见 [LICENSE](LICENSE)。
+
+可商用，无需署名。觉得有用就点个 ⭐。

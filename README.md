@@ -269,5 +269,6 @@ enough evidence to start.
 
 ## 📄 License
 
-MIT — see [LICENSE](LICENSE). Use it in commercial products, no attribution required.
-A ⭐ helps other engineers find it.
+MIT License. Maintained by **[SearchVitals](https://searchvitals.com)** — see [LICENSE](LICENSE).
+
+Use it in commercial products, no attribution required. A ⭐ helps other engineers find it.
