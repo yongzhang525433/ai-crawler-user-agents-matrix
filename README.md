@@ -2,12 +2,12 @@
 
 <p align="center">
   <b>The most complete open reference for AI crawler user agents, IP verification, and robots.txt rules.</b><br>
-  30 crawlers · 20 operators · verified against live vendor endpoints · updated 2026-09-02
+  30 crawlers · 20 operators · verified against live vendor endpoints · last verified 2026-12-01
 </p>
 
 <p align="center">
-  <a href="https://searchvitals.com/tools/ai-crawler-checker"><img src="https://img.shields.io/badge/Live%20Checker-Test%20Your%20Site-0F766E?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live AI crawler checker"></a>
-  <a href="https://searchvitals.com/tools/llms-txt-generator"><img src="https://img.shields.io/badge/llms.txt-Generator-38BDF8?style=for-the-badge" alt="llms.txt generator"></a>
+  <a href="data/ai-crawlers.json"><img src="https://img.shields.io/badge/crawlers-30-0F766E?style=for-the-badge" alt="30 crawlers"></a>
+  <a href="https://github.com/yongzhang525433/ai-crawler-user-agents-matrix/actions/workflows/validate.yml"><img src="https://github.com/yongzhang525433/ai-crawler-user-agents-matrix/actions/workflows/validate.yml/badge.svg" alt="validate"></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge" alt="MIT license"></a>
 </p>
 
@@ -88,6 +88,9 @@ Machine-readable version: [`data/ai-crawlers.json`](data/ai-crawlers.json)
 | **YouBot** | You.com | `YouBot` | `YouBot` | ❌ none published |
 | **Timpibot** | Timpi | `Timpibot` | `Timpibot` | ❌ none published |
 | **bingbot** | Microsoft | `bingbot` | `bingbot` | rDNS `.search.msn.com` |
+
+**Note:** `Amazonbot` and `bingbot` are tagged `mixed` in `data/ai-crawlers.json` — they
+feed both classic search and AI surfaces, so this table's heading is a simplification.
 
 ### 🔵 User-triggered fetchers
 
@@ -243,9 +246,24 @@ and Cloudflare's Pay Per Crawl meters access with HTTP 402.
 <summary><b>How do I check my config is actually working?</b></summary>
 
 Rules pass `nginx -t` and still block the wrong bot. Test from outside your network
-against the real UA strings:
-**[SearchVitals AI Crawler Access Checker](https://searchvitals.com/tools/ai-crawler-checker)**
+against the real UA strings — the free checker linked at the top of this page does
+exactly that, with no login and no install.
 </details>
+
+---
+
+## 🧾 Data & freshness
+
+`data/ai-crawlers.json` is the source of truth. It carries a version string, a
+`ua_match` field per crawler (the only field you should match on in production), and a
+`verify` block describing how to confirm the crawler is genuine.
+
+The file is validated on every push by [`scripts/validate.py`](scripts/validate.py):
+required fields, allowed categories, unique names, and a shell-syntax check for
+`verify-crawler-ip.sh`. Run it locally before opening a PR.
+
+**Last full re-verification: 2026-12-01.** Vendors change tokens and UA strings without
+notice. If you spot drift, a PR with one line of raw log output is enough to start.
 
 ---
 
@@ -256,8 +274,18 @@ against the real UA strings:
 ├── robots/                        # Three ready-to-deploy robots.txt policies
 ├── configs/                       # Nginx · Apache · Cloudflare WAF · llms.txt
 ├── docs/ip-verification.md        # Every published IP endpoint + FCrDNS method
-└── scripts/verify-crawler-ip.sh   # Verify an IP, audit a log, generate an allowlist
+├── scripts/verify-crawler-ip.sh   # Verify an IP, audit a log, generate an allowlist
+├── scripts/validate.py            # Schema + consistency check for the data file
+└── .github/workflows/validate.yml # CI: validates the data on every push
 ```
+
+---
+
+## 🔗 Related
+
+- [AI Crawler Access Checker](https://searchvitals.com/tools/ai-crawler-checker) — test any domain against all 30 tokens, free, no login
+- [Free SEO & AI tools](https://searchvitals.com/tools) — robots.txt tester, llms.txt generator, structured data checker, INP checker
+- [llms.txt generator](https://searchvitals.com/tools/llms-txt-generator) — build a spec-compliant `llms.txt`
 
 ---
 

@@ -1,0 +1,32 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate data/ai-crawlers.json
+        run: python3 scripts/validate.py
+
+      - name: Shell syntax check
+        run: bash -n scripts/verify-crawler-ip.sh
+
+      - name: Robots recipes are non-empty
+        run: |
+          for f in robots/*.txt; do
+            test -s "$f" || { echo "empty file: $f"; exit 1; }
+          done
