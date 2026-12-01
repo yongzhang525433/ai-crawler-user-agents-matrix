@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "version": "2026.09.02",
+  "version": "2026.12.01",
   "note": "ua_match is the ONLY field you should match on in production. Version numbers in ua_example drift; vendors bump them without notice. Match case-insensitively on ua_match as a substring.",
   "categories": {
     "training": "Collects content to train / fine-tune foundation models.",
@@ -118,7 +118,7 @@
       "ua_match": null,
       "ua_example": null,
       "verify": { "method": "n/a", "source": "no separate UA — Googlebot does the fetching" },
-      "docs": "https://developers.google.com/search/docs/crawling-indexing/overview-google-crawlers",
+      "docs": "https://developers.google.com/crawling/docs/crawlers-fetchers/overview-google-crawlers",
       "respects_robots": true,
       "notes": "Opts your content out of Gemini training / grounding. Does NOT affect Google Search ranking or AI Overviews eligibility."
     },
@@ -130,7 +130,7 @@
       "ua_match": "Google-CloudVertexBot",
       "ua_example": "Mozilla/5.0 (compatible; Google-CloudVertexBot/1.0; +https://developers.google.com/webmasters/Google-CloudVertexBot)",
       "verify": { "method": "ip-list", "source": "https://developers.google.com/static/search/apis/ipranges/special-crawlers.json" },
-      "docs": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers",
+      "docs": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
       "respects_robots": true,
       "notes": "Only crawls sites at the request of a Vertex AI customer who owns them."
     },

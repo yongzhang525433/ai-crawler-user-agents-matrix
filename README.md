@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>The most complete open reference for AI crawler user agents, IP verification, and robots.txt rules.</b><br>
-  30 crawlers · 20 operators · verified against live vendor endpoints · last verified 2026-12-01
+  30 crawlers · 20 operators · major vendors re-verified 2026-12-01
 </p>
 
 <p align="center">
@@ -262,8 +262,10 @@ The file is validated on every push by [`scripts/validate.py`](scripts/validate.
 required fields, allowed categories, unique names, and a shell-syntax check for
 `verify-crawler-ip.sh`. Run it locally before opening a PR.
 
-**Last full re-verification: 2026-12-01.** Vendors change tokens and UA strings without
-notice. If you spot drift, a PR with one line of raw log output is enough to start.
+**Last full re-verification: 2026-09-02.** Major vendors re-checked 2026-12-01:
+OpenAI, Anthropic, Google, Apple, Meta, Perplexity, Microsoft. Vendors change tokens
+and UA strings without notice. If you spot drift, a PR with one line of raw log output
+is enough to start.
 
 ---
 
